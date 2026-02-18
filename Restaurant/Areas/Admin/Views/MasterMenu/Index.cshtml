@@ -1,0 +1,77 @@
+﻿@model IEnumerable<Restaurant.Models.MasterMenu>
+
+@{
+    ViewData["Title"] = "Index";
+} 
+
+    <div class="pagetitle">
+        <h1>Menu</h1>
+        <nav>
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-action="Index" asp-controller="Home">Admin</a></li>
+            <li class="breadcrumb-item  active">Menu</li> 
+            </ol>
+        </nav>
+    </div><!-- End Page Title -->
+<section class="section">
+    <div class="row">
+        <div class="col-lg-12">
+
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title"> </h5>
+
+                    <p class="text-end">
+                        <a class="btn btn-outline-primary " asp-action="Create">Create New</a>
+                    </p>
+                    <!-- Table with stripped rows -->
+                    <table class="table datatable ">
+                        @* if wo dont want a details remove datatable *@
+                        <thead>
+                            <tr>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.MasterMenuName)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.MasterMenuUrl)
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.MasterMenuName)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.MasterMenuUrl)
+                                    </td>
+                                    <td>
+                                        <a asp-action="Active" asp-route-id="@item.MasterMenuId">
+                                            <i class="bi fs-5 @(item.IsActive ? "bi-eye-fill " : "bi-eye-slash-fill")"></i>
+                                        </a> |
+                                        <a asp-action="Edit" asp-route-id="@item.MasterMenuId">Edit</a> |
+                                        @* <a asp-action="Delete" asp-route-id="@item.MasterMenuId">Delete</a> *@
+                                        <a class="csDelete"
+                                           data-baths="@Url.Action("Index", "MasterMenu", new { DeleteId = item.MasterMenuId })"
+                                           href="#" data-bs-toggle="modal" data-bs-target="#exampleModal">Delete </a>
+                                    </td>
+
+
+
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                    <!-- End Table with stripped rows -->
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+ 
+ 

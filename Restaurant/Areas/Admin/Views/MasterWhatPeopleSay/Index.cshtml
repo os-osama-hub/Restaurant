@@ -1,0 +1,78 @@
+﻿@model IEnumerable<Restaurant.Models.MasterWhatPeopleSay>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<div class="pagetitle">
+    <h1>What People Say</h1>
+    <nav>
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-action="Index" asp-controller="Home">Admin</a></li>
+            <li class="breadcrumb-item  active">What People Say</li>
+        </ol>
+    </nav>
+</div><!-- End Page Title -->
+<section class="section">
+    <div class="row">
+        <div class="col-lg-12">
+
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title"> </h5>
+
+                    <p class="text-end">
+                        <a class="btn btn-outline-primary " asp-action="Create">Create New</a>
+                    </p>
+                    <table class="table datatable">
+                        <thead>
+                            <tr>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.MasterWhatPeopleSayDesc)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.MasterWhatPeopleSayImageUrl)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.MasterWhatPeopleSayName)
+                                </th>
+                               
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.MasterWhatPeopleSayDesc)
+                                    </td>
+                                    <td>
+                                        <img src="~/Admin/ImgesAdd/@item.MasterWhatPeopleSayImageUrl" width="100" />
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.MasterWhatPeopleSayName)
+                                    </td>
+                                   
+                                    <td>
+                                        <a asp-action="Active" asp-route-id="@item.MasterWhatPeopleSayId">
+                                            <i class="bi fs-5 @(item.IsActive ? "bi-eye-fill " : "bi-eye-slash-fill")"></i>
+                                        </a> |
+                                        <a asp-action="Edit" asp-route-id="@item.MasterWhatPeopleSayId">Edit</a> |
+                                        @* <a asp-action="Delete" asp-route-id="@item.MasterMenuId">Delete</a> *@
+                                        <a class="csDelete"
+                                           data-baths="@Url.Action("Index", "MasterWhatPeopleSay", new { DeleteId = item.MasterWhatPeopleSayId })"
+                                           href="#" data-bs-toggle="modal" data-bs-target="#exampleModal">Delete </a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+ 

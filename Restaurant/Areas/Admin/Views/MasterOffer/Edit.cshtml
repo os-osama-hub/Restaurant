@@ -1,0 +1,70 @@
+﻿@model Restaurant.Areas.Admin.ViewModels.MasterOfferModel
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+
+<div class="pagetitle">
+    <h1>Offer</h1>
+    <nav>
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-action="Index" asp-controller="Home">Admin</a></li>
+            <li class="breadcrumb-item   "><a asp-action="Index" asp-controller="MasterOffer">Offer</a></li>
+            <li class="breadcrumb-item  active">Edit</li>
+        </ol>
+    </nav>
+</div><!-- End Page Title -->
+
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title">   </h5>
+
+        <!-- Horizontal Form -->
+        <form asp-action="Edit" enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="MasterOfferId" />
+            <div class="row mb-3">
+                <label asp-for="MasterOfferTitle" class="control-label"></label>
+                <input asp-for="MasterOfferTitle" class="form-control" />
+                <span asp-validation-for="MasterOfferTitle" class="text-danger"></span>
+            </div>
+            <div class="row mb-3">
+                <label asp-for="MasterOfferBreef" class="control-label"></label>
+                <input asp-for="MasterOfferBreef" class="form-control" />
+                <span asp-validation-for="MasterOfferBreef" class="text-danger"></span>
+            </div>
+            <div class="row mb-3">
+                <label asp-for="MasterOfferDesc" class="control-label"></label>
+                <input asp-for="MasterOfferDesc" class="form-control" />
+                <span asp-validation-for="MasterOfferDesc" class="text-danger"></span>
+            </div>
+            @* <div class="row mb-3">
+                <label asp-for="MasterOfferImageUrl" class="control-label"></label>
+                <input asp-for="MasterOfferImageUrl" class="form-control" />
+                <span asp-validation-for="MasterOfferImageUrl" class="text-danger"></span>
+            </div> *@
+            <div class="row mb-3">
+                <label asp-for="File" class="control-label"></label>
+                <input asp-for="File" class="form-control" />
+                <span asp-validation-for="File" class="text-danger"></span>
+                <input asp-for="MasterOfferImageUrl" type="hidden" />
+            </div>
+            <div class="row mb-3">
+                <input value="0" type="hidden" asp-for="CreateId" class="form-control" />
+                <span asp-validation-for="CreateId" class="text-danger"></span>
+            </div>
+            <div class="row mb-3">
+                <input value="0" type="hidden" asp-for="EditId" class="form-control" />
+                <span asp-validation-for="EditId" class="text-danger"></span>
+            </div>
+
+            <div class=" text-end">
+                <button type="submit" class="btn btn-outline-info ">Edit</button>
+                <a asp-action="Index" class="btn btn-outline-danger">Back to List</a>
+            </div>
+        </form><!-- End Horizontal Form -->
+
+    </div>
+</div>
+ 

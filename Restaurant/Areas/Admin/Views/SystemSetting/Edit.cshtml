@@ -1,0 +1,112 @@
+﻿@model Restaurant.Areas.Admin.ViewModels.SystemSettingModel
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<div class="pagetitle">
+    <h1>System Setting</h1>
+    <nav>
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-action="Index" asp-controller="Home">Admin</a></li>
+            <li class="breadcrumb-item"><a asp-action="Index" asp-controller="SystemSetting">System Setting</a></li>
+            <li class="breadcrumb-item  active">Edit</li>
+        </ol>
+    </nav>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title">   </h5>
+
+        <!-- Horizontal Form -->
+        <form asp-action="Edit" enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="SystemSettingId" />
+            <div class="row mb-3">
+                <label asp-for="FileLogoImageUrl" class="control-label"></label>
+                <input asp-for="FileLogoImageUrl" class="form-control" />
+                <span asp-validation-for="FileLogoImageUrl" class="text-danger"></span>
+                <input type="hidden" asp-for="SystemSettingLogoImageUrl" />
+
+            </div>
+            <div class="row mb-3">
+                <label asp-for="FileLogoImageUrl2" class="control-label"></label>
+                <input asp-for="FileLogoImageUrl2" class="form-control" />
+                <span asp-validation-for="FileLogoImageUrl2" class="text-danger"></span>
+                <input type="hidden" asp-for="SystemSettingLogoImageUrl2" />
+            </div>
+            <div class="row mb-3">
+                <label asp-for="SystemSettingCopyright" class="control-label"></label>
+                <input asp-for="SystemSettingCopyright" class="form-control" />
+                <span asp-validation-for="SystemSettingCopyright" class="text-danger"></span>
+            </div>
+            <div class="row mb-3">
+                <label asp-for="SystemSettingWelcomeNoteTitle" class="control-label"></label>
+                <input asp-for="SystemSettingWelcomeNoteTitle" class="form-control" />
+                <span asp-validation-for="SystemSettingWelcomeNoteTitle" class="text-danger"></span>
+            </div>
+            <div class="row mb-3">
+                <label asp-for="SystemSettingWelcomeNoteBreef" class="control-label"></label>
+                <input asp-for="SystemSettingWelcomeNoteBreef" class="form-control" />
+                <span asp-validation-for="SystemSettingWelcomeNoteBreef" class="text-danger"></span>
+            </div>
+            <div class="row mb-3">
+                <label asp-for="SystemSettingWelcomeNoteDesc" class="control-label"></label>
+                <input asp-for="SystemSettingWelcomeNoteDesc" class="form-control" />
+                <span asp-validation-for="SystemSettingWelcomeNoteDesc" class="text-danger"></span>
+            </div>
+            <div class="row mb-3">
+                <label asp-for="SystemSettingWelcomeNoteUrl" class="control-label"></label>
+                <input asp-for="SystemSettingWelcomeNoteUrl" class="form-control" />
+                <span asp-validation-for="SystemSettingWelcomeNoteUrl" class="text-danger"></span>
+            </div>
+            <div class="row mb-3">
+                <label asp-for="FileWelcomeNoteImageUrl" class="control-label"></label>
+                <input asp-for="FileWelcomeNoteImageUrl" class="form-control" />
+                <span asp-validation-for="FileWelcomeNoteImageUrl" class="text-danger"></span>
+                <input type="hidden" asp-for="SystemSettingWelcomeNoteImageUrl" />
+
+            </div>
+            <div class="row mb-3">
+                <label asp-for="SystemSettingMapLocation" class="control-label"></label>
+                <input asp-for="SystemSettingMapLocation" class="form-control" />
+                <span asp-validation-for="SystemSettingMapLocation" class="text-danger"></span>
+            </div>
+            <div class="row mb-3">
+                <label asp-for="SystemSettingContactUsAddress" class="control-label"></label>
+                <input asp-for="SystemSettingContactUsAddress" class="form-control" />
+                <span asp-validation-for="SystemSettingContactUsAddress" class="text-danger"></span>
+            </div>
+            <div class="row mb-3">
+                <label asp-for="SystemSettingContactUsPhone" class="control-label"></label>
+                <input asp-for="SystemSettingContactUsPhone" class="form-control" />
+                <span asp-validation-for="SystemSettingContactUsPhone" class="text-danger"></span>
+            </div>
+            <div class="row mb-3">
+                <label asp-for="SystemSettingContactUsPhone2" class="control-label"></label>
+                <input asp-for="SystemSettingContactUsPhone2" class="form-control" />
+                <span asp-validation-for="SystemSettingContactUsPhone2" class="text-danger"></span>
+            </div>
+            <div class="row mb-3">
+                <label asp-for="SystemSettingContactUsEmail" class="control-label"></label>
+                <input asp-for="SystemSettingContactUsEmail" class="form-control" />
+                <span asp-validation-for="SystemSettingContactUsEmail" class="text-danger"></span>
+            </div>
+            
+            <div class="row mb-3">
+                <input value="0" type="hidden" asp-for="CreateId" class="form-control" />
+                <span asp-validation-for="CreateId" class="text-danger"></span>
+            </div>
+            <div class="row mb-3">
+                <input value="0" type="hidden" asp-for="EditId" class="form-control" />
+                <span asp-validation-for="EditId" class="text-danger"></span>
+            </div>
+
+            <div class=" text-end">
+                <button type="submit" class="btn btn-outline-info ">Edit</button>
+                <a asp-action="Index" class="btn btn-outline-danger">Back to List</a>
+            </div>
+        </form><!-- End Horizontal Form -->
+
+    </div>
+</div> 

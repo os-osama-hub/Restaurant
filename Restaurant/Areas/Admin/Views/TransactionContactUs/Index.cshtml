@@ -1,0 +1,70 @@
+﻿@model IEnumerable<Restaurant.Models.TransactionContactUs>
+
+@{
+    ViewData["Title"] = "Index";
+}
+<div class="pagetitle">
+    <h1>ContactUs</h1>
+    <nav>
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-action="Index" asp-controller="Home">Admin</a></li>
+            <li class="breadcrumb-item  active">ContactUs</li>
+        </ol>
+    </nav>
+</div><!-- End Page Title -->
+<section class="section">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title"> </h5>
+                    <table class="table datatable">
+
+                        <thead>
+                            <tr>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.TransactionContactUsFullName)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.TransactionContactUsEmail)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.TransactionContactUsSubject)
+                                </th>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.TransactionContactUsMessage)
+                                </th>
+                              
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.TransactionContactUsFullName)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.TransactionContactUsEmail)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.TransactionContactUsSubject)
+                                    </td>
+                                    <td>
+                                        @Html.DisplayFor(modelItem => item.TransactionContactUsMessage)
+                                    </td>
+                                
+                                    <td>
+                                        
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>

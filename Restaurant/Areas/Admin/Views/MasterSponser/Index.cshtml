@@ -1,0 +1,66 @@
+﻿@model IEnumerable<Restaurant.Models.MasterSponser>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<div class="pagetitle">
+    <h1>Sponser</h1>
+    <nav>
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-action="Index" asp-controller="Home">Admin</a></li>
+            <li class="breadcrumb-item  active">Sponser</li>
+        </ol>
+    </nav>
+</div><!-- End Page Title -->
+<section class="section">
+    <div class="row">
+        <div class="col-lg-12">
+
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title"> </h5>
+
+                    <p class="text-end">
+                        <a class="btn btn-outline-primary " asp-action="Create">Create New</a>
+                    </p>
+                    <table class="table datatable">
+                        <thead>
+                            <tr>
+                                <th>
+                                    @Html.DisplayNameFor(model => model.MasterSponserImageUrl)
+                                </th>
+
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>
+                                        <img src="~/Admin/ImgesAdd/@item.MasterSponserImageUrl" width="100" />
+                                    </td>
+
+                                    <td>
+                                        <a asp-action="Active" asp-route-id="@item.MasterSponserId">
+                                            <i class="bi fs-5 @(item.IsActive ? "bi-eye-fill " : "bi-eye-slash-fill")"></i>
+                                        </a> |
+                                        <a asp-action="Edit" asp-route-id="@item.MasterSponserId">Edit</a> |
+                                        @* <a asp-action="Delete" asp-route-id="@item.MasterMenuId">Delete</a> *@
+                                        <a class="csDelete"
+                                           data-baths="@Url.Action("Index", "MasterSponser", new { DeleteId = item.MasterSponserId })"
+                                           href="#" data-bs-toggle="modal" data-bs-target="#exampleModal">Delete </a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+

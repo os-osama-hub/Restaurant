@@ -1,0 +1,51 @@
+﻿@model Restaurant.Models.MasterCategoryMenu
+
+@{
+    ViewData["Title"] = "Edit";
+}
+<div class="pagetitle">
+    <h1>Category Menu</h1>
+    <nav>
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-action="Index" asp-controller="Home">Admin</a></li>
+            <li class="breadcrumb-item   "><a asp-action="Index" asp-controller="MasterCategoryMenu">Category Menu</a></li>
+            <li class="breadcrumb-item  active">Edit</li>
+        </ol>
+    </nav>
+</div><!-- End Page Title -->
+
+
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title">   </h5>
+        <!-- Horizontal Form -->
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="MasterCategoryMenuId" />
+            @* <div class="row mb-3">
+                <label asp-for="MasterMenuId" class="control-label"></label>
+                <select asp-for="MasterMenuId" class="form-control" asp-items=@(new SelectList(ViewBag.MasterMenuId, "MasterMenuId", "MasterMenuName"))></select>
+            </div> *@
+            <div class="row mb-3">
+                <label asp-for="MasterCategoryMenuName" class="control-label"></label>
+                <input asp-for="MasterCategoryMenuName" class="form-control" />
+                <span asp-validation-for="MasterCategoryMenuName" class="text-danger"></span>
+            </div>
+            <div class="row mb-3">
+                <input value="0" type="hidden" asp-for="CreateId" class="form-control" />
+                <span asp-validation-for="CreateId" class="text-danger"></span>
+            </div>
+            <div class="row mb-3">
+                <input value="0" type="hidden" asp-for="EditId" class="form-control" />
+                <span asp-validation-for="EditId" class="text-danger"></span>
+            </div>
+
+            <div class=" text-end">
+                <button type="submit" class="btn btn-outline-info ">Edit</button>
+                <a asp-action="Index" class="btn btn-outline-danger">Back to List</a>
+            </div>
+        </form><!-- End Horizontal Form --> 
+
+    </div>
+</div>
+

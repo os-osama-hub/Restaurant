@@ -1,0 +1,61 @@
+﻿@model Restaurant.Areas.Admin.ViewModels.MasterWhatPeopleSayModel
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<div class="pagetitle">
+    <h1>What People Say</h1>
+    <nav>
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-action="Index" asp-controller="Home">Admin</a></li>
+            <li class="breadcrumb-item   "><a asp-action="Index" asp-controller="MasterWhatPeopleSay">What People Say</a></li>
+            <li class="breadcrumb-item  active">Edit</li>
+        </ol>
+    </nav>
+</div><!-- End Page Title -->
+
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title">   </h5>
+
+        <!-- Horizontal Form -->
+        <form asp-action="Edit" enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="MasterWhatPeopleSayId" />
+            <div class="row mb-3">
+                <label asp-for="MasterWhatPeopleSayDesc" class="control-label"></label>
+                <input asp-for="MasterWhatPeopleSayDesc" class="form-control" />
+                <span asp-validation-for="MasterWhatPeopleSayDesc" class="text-danger"></span>
+            </div>
+         
+            <div class="row mb-3">
+                <label asp-for="File" class="control-label"></label>
+                <input asp-for="File" class="form-control" />
+                <span asp-validation-for="File" class="text-danger"></span>
+                <input asp-for="MasterWhatPeopleSayImageUrl" type="hidden" />
+            </div>
+            <div class="row mb-3">
+                <label asp-for="MasterWhatPeopleSayName" class="control-label"></label>
+                <input asp-for="MasterWhatPeopleSayName" class="form-control" />
+                <span asp-validation-for="MasterWhatPeopleSayName" class="text-danger"></span>
+             </div>
+            
+            <div class="row mb-3">
+                <input value="0" type="hidden" asp-for="CreateId" class="form-control" />
+                <span asp-validation-for="CreateId" class="text-danger"></span>
+            </div>
+            <div class="row mb-3">
+                <input value="0" type="hidden" asp-for="EditId" class="form-control" />
+                <span asp-validation-for="EditId" class="text-danger"></span>
+            </div>
+
+            <div class=" text-end">
+                <button type="submit" class="btn btn-outline-info ">Edit</button>
+                <a asp-action="Index" class="btn btn-outline-danger">Back to List</a>
+            </div>
+        </form><!-- End Horizontal Form -->
+
+    </div>
+</div>
+ 
