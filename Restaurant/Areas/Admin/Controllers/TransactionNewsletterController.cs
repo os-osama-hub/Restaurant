@@ -39,17 +39,11 @@ namespace Restaurant.Areas.Admin.Controllers
         // POST: TransactionNewsletterController/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Create(DataModel collection)
+        public ActionResult Create(IFormCollection collection)
         {
-            try
-            {
-                TransactionNewsletter.Add(collection.TransactionNewsletter);
-                return RedirectToAction("Index", "Home", new { area = "" });
-            }
-            catch
-            {
-                return View();
-            }
+
+            return View();
+
         }
 
         // GET: TransactionNewsletterController/Edit/5

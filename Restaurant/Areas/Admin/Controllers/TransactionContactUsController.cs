@@ -39,17 +39,11 @@ namespace Restaurant.Areas.Admin.Controllers
         // POST: TransactionContactUsController/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Create(DataModel collection)
+        public ActionResult Create(IFormCollection collection)
         {
-            try
-            {
-                    TransactionContactUs.Add(collection.TransactionContactUs);
-                return RedirectToAction("Index", "Home", new { area = "" });
-            }
-            catch
-            {
-                return View();
-            }
+
+            return View();
+
         }
 
         // GET: TransactionContactUsController/Edit/5

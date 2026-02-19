@@ -40,11 +40,10 @@ namespace Restaurant.Areas.Admin.Controllers
         // POST: TransactionBookTableController/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Create(DataModel collection)
+        public ActionResult Create(IFormCollection collection)
         {
 
-            TransactionBookTable.Add(collection.TransactionBookTable);
-            return RedirectToAction("Index", "Home", new { area = "" });
+        return View();
 
         }
 
